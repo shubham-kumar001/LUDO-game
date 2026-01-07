@@ -3,703 +3,1788 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Professional Ludo Game - Play Like Real</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Ludo Arena | Professional Multiplayer Game</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --secondary: #8b5cf6;
+            --accent: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --dark: #1f2937;
+            --darker: #111827;
+            --light: #f9fafb;
+            --glass: rgba(255, 255, 255, 0.1);
+            --glass-dark: rgba(0, 0, 0, 0.2);
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            --border-radius: 16px;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--darker), #2d1b69);
+            color: var(--light);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Dashboard Layout */
+        .dashboard {
+            display: grid;
+            grid-template-columns: 280px 1fr 320px;
+            grid-template-rows: auto 1fr auto;
+            gap: 20px;
+            padding: 20px;
+            height: 100vh;
+            max-width: 1920px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            grid-column: 1 / -1;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border-radius: var(--border-radius);
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: var(--shadow);
+            margin-bottom: 10px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+        }
+
+        .logo-text h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, #fff, #a5b4fc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-text p {
+            font-size: 0.9rem;
+            color: #c7d2fe;
+            opacity: 0.8;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: var(--glass-dark);
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .user-info h3 {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .user-info p {
+            font-size: 0.85rem;
+            color: #a5b4fc;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            grid-row: 2 / 4;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .nav-section h3 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #a5b4fc;
+            margin-bottom: 15px;
+            padding-left: 10px;
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #c7d2fe;
+            text-decoration: none;
+        }
+
+        .nav-item:hover {
+            background: rgba(99, 102, 241, 0.2);
+            transform: translateX(5px);
+        }
+
+        .nav-item.active {
+            background: linear-gradient(90deg, rgba(99, 102, 241, 0.3), rgba(139, 92, 246, 0.2));
+            border-left: 4px solid var(--primary);
+            color: white;
+        }
+
+        .nav-item i {
+            width: 20px;
+            text-align: center;
+            font-size: 1.2rem;
+        }
+
+        /* Game Board Area */
+        .game-area {
+            grid-row: 2 / 3;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .game-title h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .game-title p {
+            color: #a5b4fc;
+            font-size: 0.95rem;
+            margin-top: 5px;
+        }
+
+        .game-stats {
+            display: flex;
+            gap: 20px;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 12px 20px;
+            background: var(--glass-dark);
+            border-radius: 12px;
+            min-width: 100px;
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: #a5b4fc;
+            margin-top: 5px;
+        }
+
+        /* Game Board */
+        .board-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .game-board {
+            width: 500px;
+            height: 500px;
+            background: #1e1b4b;
+            border-radius: 20px;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            border: 8px solid #0f172a;
+        }
+
+        .home-area {
+            position: absolute;
+            width: 140px;
+            height: 140px;
+            border-radius: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            align-content: center;
+            justify-content: center;
+            border: 3px solid;
+        }
+
+        .home-area.red { 
+            top: 20px; 
+            left: 20px; 
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.25), rgba(220, 38, 38, 0.15));
+            border-color: #ef4444;
+        }
+        
+        .home-area.green { 
+            top: 20px; 
+            right: 20px; 
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(5, 150, 105, 0.15));
+            border-color: #10b981;
+        }
+        
+        .home-area.yellow { 
+            bottom: 20px; 
+            left: 20px; 
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(217, 119, 6, 0.15));
+            border-color: #f59e0b;
+        }
+        
+        .home-area.blue { 
+            bottom: 20px; 
+            right: 20px; 
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.25), rgba(37, 99, 235, 0.15));
+            border-color: #3b82f6;
+        }
+
+        .center-area {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 140px;
+            height: 140px;
+            background: linear-gradient(135deg, #1e1b4b, #312e81);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8), 0 0 30px rgba(99, 102, 241, 0.4);
+            border: 5px solid var(--primary);
+            z-index: 20;
+            animation: pulse 3s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8), 0 0 20px rgba(99, 102, 241, 0.4); }
+            100% { box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8), 0 0 40px rgba(99, 102, 241, 0.7); }
+        }
+
+        .center-text {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            background: linear-gradient(45deg, #a5b4fc, #818cf8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* Path Cells */
+        .path-cell {
+            position: absolute;
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            z-index: 5;
+            transition: all 0.3s ease;
+        }
+
+        .path-cell.safe {
+            border: 2px solid white;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+        }
+
+        .path-cell.red-path { background-color: rgba(239, 68, 68, 0.8); }
+        .path-cell.green-path { background-color: rgba(16, 185, 129, 0.8); }
+        .path-cell.yellow-path { background-color: rgba(245, 158, 11, 0.8); }
+        .path-cell.blue-path { background-color: rgba(59, 130, 246, 0.8); }
+
+        /* Pawns */
+        .pawn {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            position: absolute;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+            z-index: 10;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            font-size: 0.8rem;
+        }
+
+        .pawn.red { 
+            background: radial-gradient(circle at 30% 30%, #fca5a5, #ef4444);
+            border: 1px solid #fca5a5;
+        }
+        
+        .pawn.green { 
+            background: radial-gradient(circle at 30% 30%, #6ee7b7, #10b981);
+            border: 1px solid #6ee7b7;
+        }
+        
+        .pawn.yellow { 
+            background: radial-gradient(circle at 30% 30%, #fcd34d, #f59e0b);
+            border: 1px solid #fcd34d;
+            color: #333;
+        }
+        
+        .pawn.blue { 
+            background: radial-gradient(circle at 30% 30%, #93c5fd, #3b82f6);
+            border: 1px solid #93c5fd;
+        }
+
+        .pawn.selectable {
+            animation: bounce 1s infinite alternate;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+        }
+
+        @keyframes bounce {
+            0% { transform: translateY(0) scale(1); }
+            100% { transform: translateY(-8px) scale(1.1); }
+        }
+
+        /* Game Controls */
+        .game-controls {
+            margin-top: 25px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .control-btn {
+            padding: 15px 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 160px;
+            justify-content: center;
+        }
+
+        .roll-btn {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4);
+        }
+
+        .new-game-btn {
+            background: linear-gradient(45deg, var(--accent), #059669);
+            color: white;
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4);
+        }
+
+        .control-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .control-btn:disabled {
+            background: #4b5563;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Right Panel */
+        .right-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Players Card */
+        .players-card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: var(--shadow);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .players-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .player-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: var(--glass-dark);
+            border-radius: 12px;
+            transition: all 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .player-item.active {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.15);
+            box-shadow: 0 0 15px rgba(99, 102, 241, 0.2);
+        }
+
+        .player-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .player-avatar.red { background: linear-gradient(45deg, #ef4444, #dc2626); }
+        .player-avatar.green { background: linear-gradient(45deg, #10b981, #059669); }
+        .player-avatar.yellow { background: linear-gradient(45deg, #f59e0b, #d97706); }
+        .player-avatar.blue { background: linear-gradient(45deg, #3b82f6, #2563eb); }
+
+        .player-details h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .player-details p {
+            font-size: 0.85rem;
+            color: #a5b4fc;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .player-stats {
+            margin-left: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+
+        .player-score {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        /* Dice Card */
+        .dice-card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .dice-container {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0 30px;
+        }
+
+        .dice {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #ffffff, #f0f0f0);
+            border-radius: 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #333;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 0 auto;
+        }
+
+        .dice.rolling {
+            animation: rollAnimation 0.8s ease-out;
+        }
+
+        @keyframes rollAnimation {
+            0% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(90deg) scale(1.1); }
+            50% { transform: rotate(180deg) scale(1.05); }
+            75% { transform: rotate(270deg) scale(1.1); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+
+        .dice-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: white;
+            margin-top: 15px;
+        }
+
+        .dice-label {
+            color: #a5b4fc;
+            font-size: 0.95rem;
+            margin-top: 5px;
+        }
+
+        /* Game Log */
+        .game-log-card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: var(--shadow);
+            flex: 1;
+        }
+
+        .log-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .log-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .log-entries {
+            height: 180px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .log-entries::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .log-entries::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        .log-entries::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        .log-entry {
+            padding: 12px 15px;
+            background: var(--glass-dark);
+            border-radius: 10px;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            border-left: 4px solid var(--primary);
+        }
+
+        .log-entry.red { border-left-color: #ef4444; }
+        .log-entry.green { border-left-color: #10b981; }
+        .log-entry.yellow { border-left-color: #f59e0b; }
+        .log-entry.blue { border-left-color: #3b82f6; }
+
+        .log-time {
+            font-size: 0.8rem;
+            color: #a5b4fc;
+            margin-top: 5px;
+        }
+
+        /* Footer */
+        .footer {
+            grid-column: 2 / 3;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: var(--shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .game-status {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent);
+            animation: pulse 2s infinite;
+        }
+
+        .status-text {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .footer-controls {
+            display: flex;
+            gap: 15px;
+        }
+
+        .footer-btn {
+            padding: 10px 20px;
+            background: var(--glass-dark);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: #c7d2fe;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        .footer-btn:hover {
+            background: rgba(99, 102, 241, 0.2);
+            color: white;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1400px) {
+            .dashboard {
+                grid-template-columns: 250px 1fr 300px;
+            }
+            
+            .game-board {
+                width: 450px;
+                height: 450px;
+            }
+        }
+
+        @media (max-width: 1200px) {
+            .dashboard {
+                grid-template-columns: 220px 1fr;
+                grid-template-rows: auto auto 1fr auto;
+                height: auto;
+                min-height: 100vh;
+            }
+            
+            .right-panel {
+                grid-column: 1 / -1;
+                grid-row: 3;
+                flex-direction: row;
+            }
+            
+            .players-card, .dice-card, .game-log-card {
+                flex: 1;
+            }
+            
+            .footer {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                grid-row: 2;
+            }
+            
+            .right-panel {
+                flex-direction: column;
+            }
+            
+            .game-board {
+                width: 400px;
+                height: 400px;
+            }
+            
+            .header {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+            
+            .game-stats {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard {
+                padding: 15px;
+                gap: 15px;
+            }
+            
+            .game-board {
+                width: 350px;
+                height: 350px;
+            }
+            
+            .home-area {
+                width: 110px;
+                height: 110px;
+            }
+            
+            .center-area {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .path-cell, .pawn {
+                width: 22px;
+                height: 22px;
+            }
+            
+            .game-controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .control-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .game-board {
+                width: 300px;
+                height: 300px;
+            }
+            
+            .home-area {
+                width: 90px;
+                height: 90px;
+                top: 15px;
+                left: 15px;
+            }
+            
+            .center-area {
+                width: 80px;
+                height: 80px;
+            }
+            
+            .path-cell, .pawn {
+                width: 18px;
+                height: 18px;
+            }
+            
+            .footer {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+        }
+    </style>
 </head>
 <body>
-    <!-- Loading Screen -->
-    <div id="loading-screen" class="loading-screen">
-        <div class="loader">
-            <div class="ludo-piece red"></div>
-            <div class="ludo-piece green"></div>
-            <div class="ludo-piece yellow"></div>
-            <div class="ludo-piece blue"></div>
-        </div>
-        <h2>Loading Professional Ludo...</h2>
-        <div class="progress-bar">
-            <div class="progress"></div>
-        </div>
-    </div>
-
-    <!-- Main Game Container -->
-    <div class="game-container">
-        <!-- Game Header -->
-        <header class="game-header">
+    <!-- Dashboard Layout -->
+    <div class="dashboard">
+        <!-- Header -->
+        <header class="header">
             <div class="logo">
-                <div class="dice-logo">
-                    <div class="dice-face">
-                        <div class="dot"></div>
-                        <div class="dot"></div>
-                        <div class="dot"></div>
-                        <div class="dot"></div>
-                        <div class="dot"></div>
-                        <div class="dot"></div>
-                    </div>
+                <div class="logo-icon">
+                    <i class="fas fa-dice-d20"></i>
                 </div>
-                <h1>PROFESSIONAL <span class="highlight">LUDO</span></h1>
-                <p class="tagline">The Ultimate Digital Board Game Experience</p>
+                <div class="logo-text">
+                    <h1>LUDO ARENA</h1>
+                    <p>Professional Multiplayer Experience</p>
+                </div>
             </div>
             
-            <div class="header-controls">
-                <div class="game-timer">
-                    <i class="fas fa-clock"></i>
-                    <span id="game-time">00:00</span>
+            <div class="user-profile">
+                <div class="avatar">
+                    <span>JS</span>
                 </div>
-                <div class="sound-control">
-                    <button id="sound-toggle" class="icon-btn">
-                        <i class="fas fa-volume-up"></i>
-                    </button>
+                <div class="user-info">
+                    <h3>John Smith</h3>
+                    <p><i class="fas fa-crown"></i> Level 24 Pro Player</p>
                 </div>
-                <button id="fullscreen-btn" class="icon-btn">
-                    <i class="fas fa-expand"></i>
-                </button>
+                <i class="fas fa-chevron-down" style="color: #a5b4fc; cursor: pointer;"></i>
             </div>
         </header>
-
-        <!-- Game Layout -->
-        <div class="game-layout">
-            <!-- Left Panel - Game Board -->
-            <div class="game-board-panel">
-                <div class="board-container">
-                    <!-- Real Ludo Board -->
-                    <div class="ludo-board" id="ludo-board">
-                        <!-- Board will be generated with JavaScript -->
+        
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="nav-section">
+                <h3>Game Menu</h3>
+                <ul class="nav-menu">
+                    <a href="#" class="nav-item active">
+                        <i class="fas fa-play-circle"></i>
+                        <span>Play Game</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="fas fa-trophy"></i>
+                        <span>Tournaments</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="fas fa-users"></i>
+                        <span>Multiplayer</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Statistics</span>
+                    </a>
+                </ul>
+            </div>
+            
+            <div class="nav-section">
+                <h3>Social</h3>
+                <ul class="nav-menu">
+                    <a href="#" class="nav-item">
+                        <i class="fas fa-user-friends"></i>
+                        <span>Friends</span>
+                        <span class="badge" style="margin-left: auto; background: var(--primary); color: white; padding: 2px 8px; border-radius: 10px; font-size: 0.8rem;">12</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="fas fa-comments"></i>
+                        <span>Chat</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="fas fa-bell"></i>
+                        <span>Notifications</span>
+                        <span class="badge" style="margin-left: auto; background: var(--danger); color: white; padding: 2px 8px; border-radius: 10px; font-size: 0.8rem;">3</span>
+                    </a>
+                </ul>
+            </div>
+            
+            <div class="nav-section">
+                <h3>Settings</h3>
+                <ul class="nav-menu">
+                    <a href="#" class="nav-item">
+                        <i class="fas fa-cog"></i>
+                        <span>Game Settings</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="fas fa-volume-up"></i>
+                        <span>Audio</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="fas fa-palette"></i>
+                        <span>Appearance</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="fas fa-question-circle"></i>
+                        <span>Help & Support</span>
+                    </a>
+                </ul>
+            </div>
+            
+            <div class="nav-section" style="margin-top: auto;">
+                <div style="padding: 15px; background: var(--glass-dark); border-radius: 12px; text-align: center;">
+                    <p style="font-size: 0.9rem; color: #a5b4fc;">Daily Rewards Available</p>
+                    <button style="margin-top: 10px; padding: 10px 20px; background: linear-gradient(45deg, var(--warning), #d97706); border: none; border-radius: 10px; color: white; font-weight: 600; cursor: pointer; width: 100%;">
+                        <i class="fas fa-gift"></i> Claim Reward
+                    </button>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- Main Game Area -->
+        <main class="game-area">
+            <div class="game-header">
+                <div class="game-title">
+                    <h2>Classic Ludo Match</h2>
+                    <p>Room #A7F9B2 • 4 Players • 15 min avg</p>
+                </div>
+                
+                <div class="game-stats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="game-time">04:32</div>
+                        <div class="stat-label">Game Time</div>
                     </div>
-                    
-                    <!-- Dice Area -->
-                    <div class="dice-area">
-                        <div class="dice-container">
-                            <div class="dice" id="dice">
-                                <div class="dice-inner">
-                                    <div class="face front">
-                                        <div class="dot center"></div>
-                                    </div>
-                                    <div class="face back">
-                                        <div class="dot top-left"></div>
-                                        <div class="dot bottom-right"></div>
-                                    </div>
-                                    <div class="face right">
-                                        <div class="dot top-left"></div>
-                                        <div class="dot center"></div>
-                                        <div class="dot bottom-right"></div>
-                                    </div>
-                                    <div class="face left">
-                                        <div class="dot top-left"></div>
-                                        <div class="dot top-right"></div>
-                                        <div class="dot bottom-left"></div>
-                                        <div class="dot bottom-right"></div>
-                                    </div>
-                                    <div class="face top">
-                                        <div class="dot top-left"></div>
-                                        <div class="dot top-right"></div>
-                                        <div class="dot center"></div>
-                                        <div class="dot bottom-left"></div>
-                                        <div class="dot bottom-right"></div>
-                                    </div>
-                                    <div class="face bottom">
-                                        <div class="dot top-left"></div>
-                                        <div class="dot top-right"></div>
-                                        <div class="dot middle-left"></div>
-                                        <div class="dot middle-right"></div>
-                                        <div class="dot bottom-left"></div>
-                                        <div class="dot bottom-right"></div>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <div class="dice-controls">
-                                <button id="roll-dice-btn" class="roll-btn">
-                                    <i class="fas fa-dice"></i>
-                                    <span>ROLL DICE</span>
-                                </button>
-                                <div class="dice-result">
-                                    <span>Result: </span>
-                                    <span id="dice-value" class="value">0</span>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="turn-indicator">
-                            <div class="current-player">
-                                <div class="player-color-indicator red"></div>
-                                <span id="current-player-name">Red's Turn</span>
-                            </div>
-                            <div class="move-count">
-                                <i class="fas fa-running"></i>
-                                <span>Moves: <span id="move-count">0</span></span>
-                            </div>
-                        </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="total-moves">27</div>
+                        <div class="stat-label">Total Moves</div>
                     </div>
-                    
-                    <!-- Game Pieces Container -->
-                    <div class="pieces-container" id="pieces-container">
-                        <!-- Pieces will be generated with JavaScript -->
+                    <div class="stat-item">
+                        <div class="stat-value" id="captures">3</div>
+                        <div class="stat-label">Captures</div>
                     </div>
                 </div>
             </div>
-
-            <!-- Right Panel - Game Controls & Info -->
-            <div class="game-controls-panel">
-                <!-- Players Section -->
-                <div class="players-section panel-card">
-                    <h3 class="section-title">
-                        <i class="fas fa-users"></i>
-                        PLAYERS
-                    </h3>
+            
+            <!-- Game Board -->
+            <div class="board-container">
+                <div class="game-board" id="game-board">
+                    <!-- Home Areas -->
+                    <div class="home-area red" id="red-home"></div>
+                    <div class="home-area green" id="green-home"></div>
+                    <div class="home-area yellow" id="yellow-home"></div>
+                    <div class="home-area blue" id="blue-home"></div>
                     
-                    <div class="players-list">
-                        <!-- Player 1 - Red -->
-                        <div class="player-card active" data-player="0">
-                            <div class="player-header">
-                                <div class="player-info">
-                                    <div class="player-color red"></div>
-                                    <div class="player-details">
-                                        <h4 class="player-name">RED</h4>
-                                        <div class="player-status active">Playing</div>
-                                    </div>
-                                </div>
-                                <div class="player-turn">
-                                    <i class="fas fa-crown"></i>
-                                    <span>Your Turn</span>
-                                </div>
-                            </div>
-                            
-                            <div class="player-progress">
-                                <div class="progress-text">
-                                    <span>Progress:</span>
-                                    <span class="progress-value">0/4</span>
-                                </div>
-                                <div class="progress-bar">
-                                    <div class="progress-fill red" style="width: 0%"></div>
-                                </div>
-                            </div>
-                            
-                            <div class="player-pieces">
-                                <div class="piece-status home" data-piece="0">
-                                    <span class="piece-number">1</span>
-                                    <span class="piece-location">Home</span>
-                                </div>
-                                <div class="piece-status home" data-piece="1">
-                                    <span class="piece-number">2</span>
-                                    <span class="piece-location">Home</span>
-                                </div>
-                                <div class="piece-status home" data-piece="2">
-                                    <span class="piece-number">3</span>
-                                    <span class="piece-location">Home</span>
-                                </div>
-                                <div class="piece-status home" data-piece="3">
-                                    <span class="piece-number">4</span>
-                                    <span class="piece-location">Home</span>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <!-- Player 2 - Green -->
-                        <div class="player-card" data-player="1">
-                            <div class="player-header">
-                                <div class="player-info">
-                                    <div class="player-color green"></div>
-                                    <div class="player-details">
-                                        <h4 class="player-name">GREEN</h4>
-                                        <div class="player-status">Waiting</div>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <div class="player-progress">
-                                <div class="progress-text">
-                                    <span>Progress:</span>
-                                    <span class="progress-value">0/4</span>
-                                </div>
-                                <div class="progress-bar">
-                                    <div class="progress-fill green" style="width: 0%"></div>
-                                </div>
-                            </div>
-                            
-                            <div class="player-pieces">
-                                <div class="piece-status home" data-piece="0">
-                                    <span class="piece-number">1</span>
-                                    <span class="piece-location">Home</span>
-                                </div>
-                                <div class="piece-status home" data-piece="1">
-                                    <span class="piece-number">2</span>
-                                    <span class="piece-location">Home</span>
-                                </div>
-                                <div class="piece-status home" data-piece="2">
-                                    <span class="piece-number">3</span>
-                                    <span class="piece-location">Home</span>
-                                </div>
-                                <div class="piece-status home" data-piece="3">
-                                    <span class="piece-number">4</span>
-                                    <span class="piece-location">Home</span>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <!-- Player 3 - Yellow -->
-                        <div class="player-card" data-player="2">
-                            <div class="player-header">
-                                <div class="player-info">
-                                    <div class="player-color yellow"></div>
-                                    <div class="player-details">
-                                        <h4 class="player-name">YELLOW</h4>
-                                        <div class="player-status">Waiting</div>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <div class="player-progress">
-                                <div class="progress-text">
-                                    <span>Progress:</span>
-                                    <span class="progress-value">0/4</span>
-                                </div>
-                                <div class="progress-bar">
-                                    <div class="progress-fill yellow" style="width: 0%"></div>
-                                </div>
-                            </div>
-                            
-                            <div class="player-pieces">
-                                <div class="piece-status home" data-piece="0">
-                                    <span class="piece-number">1</span>
-                                    <span class="piece-location">Home</span>
-                                </div>
-                                <div class="piece-status home" data-piece="1">
-                                    <span class="piece-number">2</span>
-                                    <span class="piece-location">Home</span>
-                                </div>
-                                <div class="piece-status home" data-piece="2">
-                                    <span class="piece-number">3</span>
-                                    <span class="piece-location">Home</span>
-                                </div>
-                                <div class="piece-status home" data-piece="3">
-                                    <span class="piece-number">4</span>
-                                    <span class="piece-location">Home</span>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <!-- Player 4 - Blue -->
-                        <div class="player-card" data-player="3">
-                            <div class="player-header">
-                                <div class="player-info">
-                                    <div class="player-color blue"></div>
-                                    <div class="player-details">
-                                        <h4 class="player-name">BLUE</h4>
-                                        <div class="player-status">Waiting</div>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <div class="player-progress">
-                                <div class="progress-text">
-                                    <span>Progress:</span>
-                                    <span class="progress-value">0/4</span>
-                                </div>
-                                <div class="progress-bar">
-                                    <div class="progress-fill blue" style="width: 0%"></div>
-                                </div>
-                            </div>
-                            
-                            <div class="player-pieces">
-                                <div class="piece-status home" data-piece="0">
-                                    <span class="piece-number">1</span>
-                                    <span class="piece-location">Home</span>
-                                </div>
-                                <div class="piece-status home" data-piece="1">
-                                    <span class="piece-number">2</span>
-                                    <span class="piece-location">Home</span>
-                                </div>
-                                <div class="piece-status home" data-piece="2">
-                                    <span class="piece-number">3</span>
-                                    <span class="piece-location">Home</span>
-                                </div>
-                                <div class="piece-status home" data-piece="3">
-                                    <span class="piece-number">4</span>
-                                    <span class="piece-location">Home</span>
-                                </div>
-                            </div>
-                        </div>
+                    <!-- Center Area -->
+                    <div class="center-area">
+                        <div class="center-text">ARENA</div>
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    
+                    <!-- Path cells and pawns will be generated by JavaScript -->
+                </div>
+            </div>
+            
+            <!-- Game Controls -->
+            <div class="game-controls">
+                <button class="control-btn roll-btn" id="roll-btn">
+                    <i class="fas fa-dice"></i> ROLL DICE
+                </button>
+                <button class="control-btn new-game-btn" id="new-game-btn">
+                    <i class="fas fa-redo"></i> NEW GAME
+                </button>
+            </div>
+        </main>
+        
+        <!-- Right Panel -->
+        <div class="right-panel">
+            <!-- Players Card -->
+            <div class="players-card">
+                <div class="card-header">
+                    <h3 class="card-title">Players</h3>
+                    <div style="color: #a5b4fc; font-size: 0.9rem;">4/4 Connected</div>
+                </div>
+                
+                <div class="players-list" id="players-list">
+                    <!-- Players will be populated by JavaScript -->
+                </div>
+            </div>
+            
+            <!-- Dice Card -->
+            <div class="dice-card">
+                <h3 class="card-title">Dice Roll</h3>
+                <div class="dice-container">
+                    <div class="dice" id="dice">
+                        <span id="dice-value">6</span>
+                    </div>
+                </div>
+                <div class="dice-value" id="dice-result">Ready to Roll</div>
+                <div class="dice-label" id="dice-player">Red Player's Turn</div>
+            </div>
+            
+            <!-- Game Log -->
+            <div class="game-log-card">
+                <div class="log-header">
+                    <h3 class="log-title">Game Log</h3>
+                    <div style="color: #a5b4fc; font-size: 0.9rem; cursor: pointer;">
+                        <i class="fas fa-filter"></i>
                     </div>
                 </div>
                 
-                <!-- Game Controls -->
-                <div class="controls-section panel-card">
-                    <h3 class="section-title">
-                        <i class="fas fa-gamepad"></i>
-                        CONTROLS
-                    </h3>
-                    
-                    <div class="controls-grid">
-                        <button id="new-game-btn" class="control-btn primary">
-                            <i class="fas fa-play-circle"></i>
-                            <span>NEW GAME</span>
-                        </button>
-                        <button id="pause-game-btn" class="control-btn">
-                            <i class="fas fa-pause"></i>
-                            <span>PAUSE</span>
-                        </button>
-                        <button id="rules-btn" class="control-btn">
-                            <i class="fas fa-book"></i>
-                            <span>RULES</span>
-                        </button>
-                        <button id="settings-btn" class="control-btn">
-                            <i class="fas fa-cog"></i>
-                            <span>SETTINGS</span>
-                        </button>
-                        <button id="undo-btn" class="control-btn">
-                            <i class="fas fa-undo"></i>
-                            <span>UNDO</span>
-                        </button>
-                        <button id="hint-btn" class="control-btn">
-                            <i class="fas fa-lightbulb"></i>
-                            <span>HINT</span>
-                        </button>
-                    </div>
-                    
-                    <div class="game-stats">
-                        <div class="stat-item">
-                            <div class="stat-icon">
-                                <i class="fas fa-dice"></i>
-                            </div>
-                            <div class="stat-info">
-                                <span class="stat-label">Total Rolls</span>
-                                <span class="stat-value" id="total-rolls">0</span>
-                            </div>
-                        </div>
-                        <div class="stat-item">
-                            <div class="stat-icon">
-                                <i class="fas fa-exchange-alt"></i>
-                            </div>
-                            <div class="stat-info">
-                                <span class="stat-label">Captures</span>
-                                <span class="stat-value" id="total-captures">0</span>
-                            </div>
-                        </div>
-                        <div class="stat-item">
-                            <div class="stat-icon">
-                                <i class="fas fa-trophy"></i>
-                            </div>
-                            <div class="stat-info">
-                                <span class="stat-label">Leader</span>
-                                <span class="stat-value" id="current-leader">None</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Game Log -->
-                <div class="log-section panel-card">
-                    <h3 class="section-title">
-                        <i class="fas fa-scroll"></i>
-                        GAME LOG
-                    </h3>
-                    
-                    <div class="log-container">
-                        <div class="log-messages" id="game-log">
-                            <div class="log-entry welcome">
-                                <span class="log-time">[00:00]</span>
-                                <span class="log-text">Welcome to Professional Ludo!</span>
-                            </div>
-                            <div class="log-entry info">
-                                <span class="log-time">[00:00]</span>
-                                <span class="log-text">Start a new game to begin playing.</span>
-                            </div>
-                        </div>
-                        <button id="clear-log-btn" class="small-btn">
-                            <i class="fas fa-trash"></i>
-                            Clear Log
-                        </button>
-                    </div>
+                <div class="log-entries" id="game-log">
+                    <!-- Log entries will be added by JavaScript -->
                 </div>
             </div>
         </div>
         
-        <!-- Game Footer -->
-        <footer class="game-footer">
-            <div class="footer-content">
-                <div class="quick-tips">
-                    <div class="tip">
-                        <i class="fas fa-info-circle"></i>
-                        <span>Tip: Roll a 6 to bring a piece out of home</span>
-                    </div>
-                    <div class="tip">
-                        <i class="fas fa-star"></i>
-                        <span>Star squares are safe zones</span>
-                    </div>
-                </div>
-                <div class="game-version">
-                    <span>Professional Ludo v2.0</span>
-                    <span class="divider">|</span>
-                    <span>© 2024 All Rights Reserved</span>
-                </div>
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="game-status">
+                <div class="status-indicator"></div>
+                <div class="status-text" id="game-status">Red Player's Turn - Roll the dice!</div>
+            </div>
+            
+            <div class="footer-controls">
+                <button class="footer-btn" id="chat-btn">
+                    <i class="fas fa-comment"></i> Chat
+                </button>
+                <button class="footer-btn" id="settings-btn">
+                    <i class="fas fa-cog"></i> Settings
+                </button>
+                <button class="footer-btn" id="help-btn">
+                    <i class="fas fa-question-circle"></i> Help
+                </button>
             </div>
         </footer>
     </div>
 
-    <!-- Modals -->
-    
-    <!-- Rules Modal -->
-    <div id="rules-modal" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2><i class="fas fa-book-open"></i> Official Ludo Rules</h2>
-                <button class="close-modal">&times;</button>
-            </div>
-            <div class="modal-body">
-                <div class="rules-tabs">
-                    <button class="tab-btn active" data-tab="basic">Basic Rules</button>
-                    <button class="tab-btn" data-tab="movement">Movement</button>
-                    <button class="tab-btn" data-tab="special">Special Rules</button>
-                </div>
-                
-                <div class="tab-content active" id="basic-rules">
-                    <div class="rule-item">
-                        <div class="rule-icon">🎯</div>
-                        <div class="rule-text">
-                            <h4>Objective</h4>
-                            <p>Be the first player to move all four of your pieces from your starting area, around the board, and into your home column.</p>
-                        </div>
-                    </div>
-                    <div class="rule-item">
-                        <div class="rule-icon">🎲</div>
-                        <div class="rule-text">
-                            <h4>Starting Pieces</h4>
-                            <p>Roll a 6 to move a piece from your home area onto the starting square (colored triangle). You get an extra turn when you roll a 6.</p>
-                        </div>
-                    </div>
-                    <div class="rule-item">
-                        <div class="rule-icon">🔄</div>
-                        <div class="rule-text">
-                            <h4>Movement Direction</h4>
-                            <p>Pieces move clockwise around the board following the colored path of the player.</p>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="tab-content" id="movement-rules">
-                    <div class="rule-item">
-                        <div class="rule-icon">⭐</div>
-                        <div class="rule-text">
-                            <h4>Safe Squares (Stars)</h4>
-                            <p>Star squares are safe zones. Your pieces cannot be captured while on a star square.</p>
-                        </div>
-                    </div>
-                    <div class="rule-item">
-                        <div class="rule-icon">⚔️</div>
-                        <div class="rule-text">
-                            <h4>Capturing Pieces</h4>
-                            <p>Land on an opponent's piece (not on a star) to send it back to their home area. You get an extra turn after a capture.</p>
-                        </div>
-                    </div>
-                    <div class="rule-item">
-                        <div class="rule-icon">🎯</div>
-                        <div class="rule-text">
-                            <h4>Home Column Entry</h4>
-                            <p>Enter your colored home column with an exact dice roll. Pieces in the home column move upward toward the center.</p>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="tab-content" id="special-rules">
-                    <div class="rule-item">
-                        <div class="rule-icon">🚫</div>
-                        <div class="rule-text">
-                            <h4>Three Sixes Rule</h4>
-                            <p>If you roll three consecutive sixes, your turn ends immediately and you don't get to move.</p>
-                        </div>
-                    </div>
-                    <div class="rule-item">
-                        <div class="rule-icon">🛡️</div>
-                        <div class="rule-text">
-                            <h4>Blocking</h4>
-                            <p>Two pieces of the same color on the same square create a block. Opponent pieces cannot pass or land on a block.</p>
-                        </div>
-                    </div>
-                    <div class="rule-item">
-                        <div class="rule-icon">🎊</div>
-                        <div class="rule-text">
-                            <h4>Winning the Game</h4>
-                            <p>The first player to get all four pieces to the center of the board wins the game.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Settings Modal -->
-    <div id="settings-modal" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2><i class="fas fa-cogs"></i> Game Settings</h2>
-                <button class="close-modal">&times;</button>
-            </div>
-            <div class="modal-body">
-                <div class="settings-group">
-                    <h3>Game Preferences</h3>
-                    <div class="setting-item">
-                        <label>
-                            <input type="checkbox" id="sound-effects" checked>
-                            <span class="checkmark"></span>
-                            <span class="setting-label">Sound Effects</span>
-                        </label>
-                    </div>
-                    <div class="setting-item">
-                        <label>
-                            <input type="checkbox" id="animations" checked>
-                            <span class="checkmark"></span>
-                            <span class="setting-label">Animations</span>
-                        </label>
-                    </div>
-                    <div class="setting-item">
-                        <label>
-                            <input type="checkbox" id="auto-roll" checked>
-                            <span class="checkmark"></span>
-                            <span class="setting-label">Auto-roll for AI</span>
-                        </label>
-                    </div>
-                </div>
-                
-                <div class="settings-group">
-                    <h3>Game Rules</h3>
-                    <div class="setting-item">
-                        <label>
-                            <input type="checkbox" id="allow-capture" checked>
-                            <span class="checkmark"></span>
-                            <span class="setting-label">Allow Piece Capture</span>
-                        </label>
-                    </div>
-                    <div class="setting-item">
-                        <label>
-                            <input type="checkbox" id="six-extra-turn" checked>
-                            <span class="checkmark"></span>
-                            <span class="setting-label">Extra Turn on Six</span>
-                        </label>
-                    </div>
-                    <div class="setting-item">
-                        <label>
-                            <input type="checkbox" id="three-sixes-rule" checked>
-                            <span class="checkmark"></span>
-                            <span class="setting-label">Three Sixes Penalty</span>
-                        </label>
-                    </div>
-                </div>
-                
-                <div class="settings-group">
-                    <h3>Game Difficulty</h3>
-                    <div class="difficulty-selector">
-                        <button class="diff-btn active" data-difficulty="easy">Easy</button>
-                        <button class="diff-btn" data-difficulty="medium">Medium</button>
-                        <button class="diff-btn" data-difficulty="hard">Hard</button>
-                    </div>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button id="save-settings" class="btn primary">Save Settings</button>
-                <button id="reset-settings" class="btn secondary">Reset to Default</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Winner Modal -->
-    <div id="winner-modal" class="modal">
-        <div class="modal-content winner-modal">
-            <div class="confetti-container">
-                <div class="confetti"></div>
-                <div class="confetti"></div>
-                <div class="confetti"></div>
-                <div class="confetti"></div>
-                <div class="confetti"></div>
-                <div class="confetti"></div>
-                <div class="confetti"></div>
-                <div class="confetti"></div>
-            </div>
+    <script>
+        // Game Configuration
+        const CONFIG = {
+            players: [
+                { id: 'red', name: 'Red Warrior', avatar: 'RW', score: 420, level: 28, status: 'active', isBot: false },
+                { id: 'green', name: 'Green Ranger', avatar: 'GR', score: 380, level: 25, status: 'waiting', isBot: true },
+                { id: 'yellow', name: 'Yellow Phoenix', avatar: 'YP', score: 510, level: 32, status: 'waiting', isBot: true },
+                { id: 'blue', name: 'Blue Storm', avatar: 'BS', score: 295, level: 22, status: 'waiting', isBot: true }
+            ],
+            colors: {
+                red: '#ef4444',
+                green: '#10b981',
+                yellow: '#f59e0b',
+                blue: '#3b82f6'
+            },
+            gameTime: 272, // in seconds
+            totalMoves: 27,
+            captures: 3
+        };
+        
+        // Game State
+        let gameState = {
+            currentPlayer: 'red',
+            diceValue: 6,
+            diceRolled: false,
+            gameActive: true,
+            pawns: {},
+            selectedPawn: null,
+            animationInProgress: false,
+            gameLog: [],
+            moveCount: 0
+        };
+        
+        // Initialize Game
+        function initGame() {
+            initPlayersDisplay();
+            createBoard();
+            initPawns();
+            renderPawns();
+            updateGameStatus("Red Warrior's Turn - Roll the dice to begin!");
+            updateGameLog("Game started! Red Warrior goes first.", "system");
+            startGameTimer();
             
-            <div class="winner-content">
-                <div class="winner-trophy">
-                    <i class="fas fa-trophy"></i>
-                </div>
-                <h2>CONGRATULATIONS!</h2>
-                <div class="winner-player">
-                    <div class="winner-color red"></div>
-                    <h3 id="winner-player-name">RED PLAYER</h3>
-                </div>
-                <p class="winner-message">has won the game!</p>
+            // Set up event listeners
+            document.getElementById('roll-btn').addEventListener('click', rollDice);
+            document.getElementById('dice').addEventListener('click', rollDice);
+            document.getElementById('new-game-btn').addEventListener('click', newGame);
+            document.getElementById('chat-btn').addEventListener('click', () => toggleChat());
+            document.getElementById('settings-btn').addEventListener('click', () => showSettings());
+            document.getElementById('help-btn').addEventListener('click', () => showHelp());
+            
+            // Initialize dice with random value
+            gameState.diceValue = Math.floor(Math.random() * 6) + 1;
+            document.getElementById('dice-value').textContent = gameState.diceValue;
+            
+            // Update UI
+            updatePlayerTurn();
+        }
+        
+        // Initialize players display
+        function initPlayersDisplay() {
+            const playersList = document.getElementById('players-list');
+            playersList.innerHTML = '';
+            
+            CONFIG.players.forEach(player => {
+                const playerItem = document.createElement('div');
+                playerItem.className = `player-item ${player.id === gameState.currentPlayer ? 'active' : ''}`;
+                playerItem.id = `player-${player.id}`;
                 
-                <div class="winner-stats">
-                    <div class="stat">
-                        <span>Game Time:</span>
-                        <strong id="winner-time">00:00</strong>
+                playerItem.innerHTML = `
+                    <div class="player-avatar ${player.id}">${player.avatar}</div>
+                    <div class="player-details">
+                        <h4>${player.name}</h4>
+                        <p><i class="fas fa-chart-line"></i> Level ${player.level}</p>
                     </div>
-                    <div class="stat">
-                        <span>Total Rolls:</span>
-                        <strong id="winner-rolls">0</strong>
+                    <div class="player-stats">
+                        <div class="player-score">${player.score}</div>
+                        <div style="font-size: 0.8rem; color: #a5b4fc;">${player.isBot ? 'AI' : 'You'}</div>
                     </div>
-                    <div class="stat">
-                        <span>Total Moves:</span>
-                        <strong id="winner-moves">0</strong>
-                    </div>
-                </div>
+                `;
                 
-                <div class="winner-actions">
-                    <button id="play-again-btn" class="btn success">
-                        <i class="fas fa-redo"></i>
-                        Play Again
-                    </button>
-                    <button id="share-score-btn" class="btn secondary">
-                        <i class="fas fa-share"></i>
-                        Share Score
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Game Pause Modal -->
-    <div id="pause-modal" class="modal">
-        <div class="modal-content pause-modal">
-            <div class="pause-content">
-                <div class="pause-icon">
-                    <i class="fas fa-pause"></i>
-                </div>
-                <h2>GAME PAUSED</h2>
-                <p class="pause-message">Take your time, the game will wait for you!</p>
+                playersList.appendChild(playerItem);
+            });
+        }
+        
+        // Create game board
+        function createBoard() {
+            const gameBoard = document.getElementById('game-board');
+            
+            // Create 52 path cells
+            for (let i = 0; i < 52; i++) {
+                const cell = document.createElement('div');
+                cell.className = 'path-cell';
+                cell.id = `cell-${i}`;
+                cell.dataset.index = i;
                 
-                <div class="pause-actions">
-                    <button id="resume-game" class="btn primary">
-                        <i class="fas fa-play"></i>
-                        Resume Game
-                    </button>
-                    <button id="main-menu" class="btn secondary">
-                        <i class="fas fa-home"></i>
-                        Main Menu
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Audio Elements -->
-    <audio id="dice-roll-sound" preload="auto">
-        <source src="https://assets.mixkit.co/sfx/preview/mixkit-dice-roll-1993.mp3" type="audio/mpeg">
-    </audio>
-    <audio id="piece-move-sound" preload="auto">
-        <source src="https://assets.mixkit.co/sfx/preview/mixkit-plastic-bubble-click-1124.mp3" type="audio/mpeg">
-    </audio>
-    <audio id="capture-sound" preload="auto">
-        <source src="https://assets.mixkit.co/sfx/preview/mixkit-winning-chimes-2015.mp3" type="audio/mpeg">
-    </audio>
-    <audio id="win-sound" preload="auto">
-        <source src="https://assets.mixkit.co/sfx/preview/mixkit-winning-chimes-2015.mp3" type="audio/mpeg">
-    </audio>
-    <audio id="click-sound" preload="auto">
-        <source src="https://assets.mixkit.co/sfx/preview/mixkit-select-click-1109.mp3" type="audio/mpeg">
-    </audio>
-
-    <!-- Scripts -->
-    <script src="script.js"></script>
+                // Determine cell color based on position
+                if (i >= 0 && i < 13) {
+                    cell.classList.add('red-path');
+                    if (i === 0 || i === 8) cell.classList.add('safe');
+                }
+                else if (i >= 13 && i < 26) {
+                    cell.classList.add('green-path');
+                    if (i === 13 || i === 21) cell.classList.add('safe');
+                }
+                else if (i >= 26 && i < 39) {
+                    cell.classList.add('yellow-path');
+                    if (i === 26 || i === 34) cell.classList.add('safe');
+                }
+                else if (i >= 39 && i < 52) {
+                    cell.classList.add('blue-path');
+                    if (i === 39 || i === 47) cell.classList.add('safe');
+                }
+                
+                // Add star icon for safe cells
+                if (cell.classList.contains('safe')) {
+                    const star = document.createElement('i');
+                    star.className = 'fas fa-star';
+                    star.style.color = 'white';
+                    star.style.fontSize = '0.7rem';
+                    cell.appendChild(star);
+                }
+                
+                // Position the cells around the board
+                positionCell(cell, i);
+                
+                gameBoard.appendChild(cell);
+            }
+            
+            // Create starting cells
+            createStartCells();
+        }
+        
+        // Position a cell on the board
+        function positionCell(cell, index) {
+            const boardSize = 500;
+            
+            if (index < 13) {
+                // Top row
+                const x = 120 + (index * 28);
+                const y = 30;
+                cell.style.left = `${x}px`;
+                cell.style.top = `${y}px`;
+            } else if (index < 26) {
+                // Right column
+                const x = 442;
+                const y = 30 + ((index - 13) * 28);
+                cell.style.left = `${x}px`;
+                cell.style.top = `${y}px`;
+            } else if (index < 39) {
+                // Bottom row
+                const x = 442 - ((index - 26) * 28);
+                const y = 442;
+                cell.style.left = `${x}px`;
+                cell.style.top = `${y}px`;
+            } else {
+                // Left column
+                const x = 30;
+                const y = 442 - ((index - 39) * 28);
+                cell.style.left = `${x}px`;
+                cell.style.top = `${y}px`;
+            }
+        }
+        
+        // Create starting cells
+        function createStartCells() {
+            const gameBoard = document.getElementById('game-board');
+            const startPositions = [
+                {color: 'red', x: 148, y: 58},
+                {color: 'green', x: 424, y: 148},
+                {color: 'yellow', x: 324, y: 424},
+                {color: 'blue', x: 58, y: 324}
+            ];
+            
+            startPositions.forEach(pos => {
+                const cell = document.createElement('div');
+                cell.className = `path-cell ${pos.color}-path start-cell`;
+                cell.id = `${pos.color}-start`;
+                cell.style.left = `${pos.x}px`;
+                cell.style.top = `${pos.y}px`;
+                cell.style.boxShadow = '0 0 10px rgba(255, 255, 255, 0.7)';
+                cell.style.zIndex = '1';
+                
+                const flag = document.createElement('i');
+                flag.className = 'fas fa-flag-checkered';
+                flag.style.color = 'white';
+                flag.style.fontSize = '0.8rem';
+                cell.appendChild(flag);
+                
+                gameBoard.appendChild(cell);
+            });
+        }
+        
+        // Initialize pawns
+        function initPawns() {
+            gameState.pawns = {
+                red: [],
+                green: [],
+                yellow: [],
+                blue: []
+            };
+            
+            CONFIG.players.forEach(player => {
+                for (let i = 1; i <= 4; i++) {
+                    gameState.pawns[player.id].push({
+                        id: `${player.id}-pawn-${i}`,
+                        position: 'home',
+                        cellIndex: -1,
+                        homeIndex: i - 1,
+                        isInGame: false,
+                        isFinished: false,
+                        steps: 0
+                    });
+                }
+            });
+        }
+        
+        // Render all pawns on the board
+        function renderPawns() {
+            // Remove all existing pawns from board
+            document.querySelectorAll('.pawn:not(.player-avatar)').forEach(pawn => pawn.remove());
+            
+            // Create and position pawns
+            CONFIG.players.forEach(player => {
+                gameState.pawns[player.id].forEach((pawn, index) => {
+                    if (pawn.isFinished) return;
+                    
+                    const pawnElement = document.createElement('div');
+                    pawnElement.className = `pawn ${player.id}`;
+                    pawnElement.id = pawn.id;
+                    pawnElement.dataset.color = player.id;
+                    pawnElement.dataset.index = index;
+                    pawnElement.textContent = index + 1;
+                    
+                    // Position the pawn
+                    positionPawn(pawnElement, pawn);
+                    
+                    // Add click event for moving pawns
+                    if (gameState.gameActive && 
+                        gameState.currentPlayer === player.id && 
+                        gameState.diceRolled && 
+                        canPawnMove(pawn)) {
+                        pawnElement.classList.add('selectable');
+                        pawnElement.addEventListener('click', () => movePawn(pawn));
+                    }
+                    
+                    document.getElementById('game-board').appendChild(pawnElement);
+                });
+            });
+        }
+        
+        // Position a pawn on the board
+        function positionPawn(pawnElement, pawn) {
+            const board = document.getElementById('game-board');
+            
+            if (pawn.position === 'home') {
+                const home = document.getElementById(`${pawn.id.split('-')[0]}-home`);
+                if (home) {
+                    const homeRect = home.getBoundingClientRect();
+                    const boardRect = board.getBoundingClientRect();
+                    
+                    const xOffset = (pawn.homeIndex % 2) * 50 + 25;
+                    const yOffset = Math.floor(pawn.homeIndex / 2) * 50 + 25;
+                    
+                    pawnElement.style.left = `${homeRect.left - boardRect.left + xOffset}px`;
+                    pawnElement.style.top = `${homeRect.top - boardRect.top + yOffset}px`;
+                }
+            } else if (pawn.position === 'path' && pawn.cellIndex >= 0) {
+                const cell = document.getElementById(`cell-${pawn.cellIndex}`);
+                if (cell) {
+                    const cellRect = cell.getBoundingClientRect();
+                    const boardRect = board.getBoundingClientRect();
+                    
+                    pawnElement.style.left = `${cellRect.left - boardRect.left + 2}px`;
+                    pawnElement.style.top = `${cellRect.top - boardRect.top + 2}px`;
+                }
+            } else if (pawn.position === 'start') {
+                const startCell = document.getElementById(`${pawn.id.split('-')[0]}-start`);
+                if (startCell) {
+                    const cellRect = startCell.getBoundingClientRect();
+                    const boardRect = board.getBoundingClientRect();
+                    
+                    pawnElement.style.left = `${cellRect.left - boardRect.left + 2}px`;
+                    pawnElement.style.top = `${cellRect.top - boardRect.top + 2}px`;
+                }
+            }
+        }
+        
+        // Roll the dice
+        function rollDice() {
+            if (!gameState.gameActive || gameState.diceRolled || gameState.animationInProgress) return;
+            
+            const dice = document.getElementById('dice');
+            const rollBtn = document.getElementById('roll-btn');
+            
+            // Start rolling animation
+            gameState.animationInProgress = true;
+            dice.classList.add('rolling');
+            rollBtn.disabled = true;
+            
+            // Generate random dice value with animation
+            let rolls = 0;
+            const maxRolls = 8;
+            const rollInterval = setInterval(() => {
+                gameState.diceValue = Math.floor(Math.random() * 6) + 1;
+                document.getElementById('dice-value').textContent = gameState.diceValue;
+                rolls++;
+                
+                if (rolls >= maxRolls) {
+                    clearInterval(rollInterval);
+                    
+                    // Finish rolling
+                    setTimeout(() => {
+                        dice.classList.remove('rolling');
+                        gameState.diceRolled = true;
+                        gameState.animationInProgress = false;
+                        
+                        // Update dice display
+                        document.getElementById('dice-result').textContent = `Rolled: ${gameState.diceValue}`;
+                        
+                        // Find current player info
+                        const currentPlayerInfo = CONFIG.players.find(p => p.id === gameState.currentPlayer);
+                        
+                        // Update game log
+                        updateGameLog(`${currentPlayerInfo.name} rolled a ${gameState.diceValue}`, gameState.currentPlayer);
+                        
+                        // Check for movable pawns
+                        const movablePawns = getMovablePawns(gameState.currentPlayer);
+                        
+                        if (movablePawns.length === 0) {
+                            updateGameStatus(`${currentPlayerInfo.name} has no moves. Switching to next player.`);
+                            setTimeout(nextPlayer, 1500);
+                        } else {
+                            updateGameStatus(`${currentPlayerInfo.name}, select a pawn to move ${gameState.diceValue} spaces.`);
+                            
+                            // Highlight movable pawns
+                            movablePawns.forEach(pawn => {
+                                const pawnElement = document.getElementById(pawn.id);
+                                if (pawnElement) {
+                                    pawnElement.classList.add('selectable');
+                                    pawnElement.addEventListener('click', () => movePawn(pawn));
+                                }
+                            });
+                        }
+                    }, 500);
+                }
+            }, 100);
+        }
+        
+        // Get movable pawns
+        function getMovablePawns(playerColor) {
+            const playerPawns = gameState.pawns[playerColor];
+            return playerPawns.filter(pawn => canPawnMove(pawn) && !pawn.isFinished);
+        }
+        
+        // Check if pawn can move
+        function canPawnMove(pawn) {
+            // Pawn is in home and dice is 6
+            if (pawn.position === 'home' && gameState.diceValue === 6) {
+                return true;
+            }
+            
+            // Pawn is on path or start and can move
+            if ((pawn.position === 'path' || pawn.position === 'start') && !pawn.isFinished) {
+                return true;
+            }
+            
+            return false;
+        }
+        
+        // Move a pawn
+        function movePawn(pawn) {
+            if (!gameState.diceRolled || 
+                gameState.currentPlayer !== pawn.id.split('-')[0] || 
+                gameState.animationInProgress) return;
+            
+            gameState.animationInProgress = true;
+            const playerColor = pawn.id.split('-')[0];
+            const playerInfo = CONFIG.players.find(p => p.id === playerColor);
+            
+            // Remove selectable class from all pawns
+            document.querySelectorAll('.pawn.selectable').forEach(p => p.classList.remove('selectable'));
+            
+            // Record move
+            const oldPosition = {...pawn};
+            
+            // Handle movement
+            if (pawn.position === 'home') {
+                // Move from home to start
+                pawn.position = 'start';
+                pawn.isInGame = true;
+                pawn.steps = 0;
+                updateGameLog(`${playerInfo.name} brought out a pawn!`, playerColor);
+            } else if (pawn.position === 'start' || pawn.position === 'path') {
+                // Move along the path
+                pawn.steps += gameState.diceValue;
+                
+                // Calculate new cell index
+                const startCellIndex = getStartCellIndex(playerColor);
+                pawn.cellIndex = (startCellIndex + pawn.steps) % 52;
+                pawn.position = 'path';
+                
+                // Check for collisions
+                checkCollisions(pawn, playerInfo);
+                
+                // Check if pawn can enter finish area
+                if (canEnterFinish(pawn)) {
+                    pawn.position = 'finish';
+                    updateGameLog(`${playerInfo.name}'s pawn entered the finish path!`, playerColor);
+                }
+            }
+            
+            // Check if pawn reached the center
+            if (pawn.position === 'finish' && pawn.steps >= 57) {
+                pawn.isFinished = true;
+                pawn.position = 'center';
+                updateGameLog(`${playerInfo.name}'s pawn reached the center!`, playerColor);
+                
+                // Check for win
+                if (checkWin(playerColor)) {
+                    gameState.gameActive = false;
+                    setTimeout(() => showWinner(playerInfo), 1000);
+                    gameState.animationInProgress = false;
+                    return;
+                }
+            }
+            
+            // Update game stats
+            gameState.moveCount++;
+            updateGameStats();
+            
+            // Animate movement
+            setTimeout(() => {
+                renderPawns();
+                
+                // If dice value is 6, player gets another turn
+                if (gameState.diceValue === 6 && !pawn.isFinished) {
+                    gameState.diceRolled = false;
+                    document.getElementById('roll-btn').disabled = false;
+                    updateGameStatus(`${playerInfo.name} rolled a 6! Roll again.`);
+                } else {
+                    // Switch to next player
+                    nextPlayer();
+                }
+                
+                gameState.animationInProgress = false;
+            }, 500);
+        }
+        
+        // Get starting cell index
+        function getStartCellIndex(playerColor) {
+            switch(playerColor) {
+                case 'red': return 0;
+                case 'green': return 13;
+                case 'yellow': return 26;
+                case 'blue': return 39;
+                default: return 0;
+            }
+        }
+        
+        // Check for collisions
+        function checkCollisions(pawn, playerInfo) {
+            const playerColor = pawn.id.split('-')[0];
+            
+            CONFIG.players.forEach(p => {
+                if (p.id === playerColor) return;
+                
+                gameState.pawns[p.id].forEach(opponentPawn => {
+                    if (opponentPawn.position === 'path' && 
+                        opponentPawn.cellIndex === pawn.cellIndex &&
+                        !isSafeCell(pawn.cellIndex)) {
+                        
+                        // Send opponent pawn back home
+                        opponentPawn.position = 'home';
+                        opponentPawn.cellIndex = -1;
+                        opponentPawn.isInGame = false;
+                        opponentPawn.steps = 0;
+                        
+                        // Update captures
+                        CONFIG.captures++;
+                        updateGameStats();
+                        
+                        // Update game log
+                        updateGameLog(`${playerInfo.name} captured ${p.name}'s pawn!`, playerColor);
+                    }
+                });
+            });
+        }
+        
+        // Check if cell is safe
+        function isSafeCell(cellIndex) {
+            return cellIndex % 13 === 0 || cellIndex % 13 === 8;
+        }
+        
+        // Check if pawn can enter finish area
+        function canEnterFinish(pawn) {
+            const playerColor = pawn.id.split('-')[0];
+            const startCell = getStartCellIndex(playerColor);
+            return pawn.steps >= 52 && pawn.steps < 57;
+        }
+        
+        // Check for win
+        function checkWin(playerColor) {
+            return gameState.pawns[playerColor].every(pawn => pawn.isFinished);
+        }
+        
+        // Switch to next player
+        function nextPlayer() {
+            // Reset dice
+            gameState.diceRolled = false;
+            document.getElementById('roll-btn').disabled = false;
+            
+            // Update current player
+            const currentIndex = CONFIG.players.findIndex(p => p.id === gameState.currentPlayer);
+            const nextPlayerIndex = (currentIndex + 1) % CONFIG.players.length;
+            gameState.currentPlayer = CONFIG.players[nextPlayerIndex].id;
+            
+            // Update UI
+            updatePlayerTurn();
+            
+            // If next player is AI, auto-play
+            if (CONFIG.players[nextPlayerIndex].isBot) {
+                setTimeout(autoPlay, 1000);
+            }
+        }
+        
+        // Auto-play for AI
+        function autoPlay() {
+            if (!gameState.gameActive || gameState.diceRolled || gameState.animationInProgress) return;
+            
+            // AI rolls dice
+            rollDice();
+            
+            // After dice roll, AI selects a pawn
+            setTimeout(() => {
+                const movablePawns = getMovablePawns(gameState.currentPlayer);
+                if (movablePawns.length > 0) {
+                    // AI selects a random movable pawn
+                    const randomPawn = movablePawns[Math.floor(Math.random() * movablePawns.length)];
+                    movePawn(randomPawn);
+                } else {
+                    // No moves available, switch to next player
+                    nextPlayer();
+                }
+            }, 1500);
+        }
+        
+        // Update player turn display
+        function updatePlayerTurn() {
+            // Update player items
+            CONFIG.players.forEach(player => {
+                const playerItem = document.getElementById(`player-${player.id}`);
+                if (player.id === gameState.currentPlayer) {
+                    playerItem.classList.add('active');
+                } else {
+                    playerItem.classList.remove('active');
+                }
+            });
+            
+            // Update dice player label
+            const currentPlayerInfo = CONFIG.players.find(p => p.id === gameState.currentPlayer);
+            document.getElementById('dice-player').textContent = `${currentPlayerInfo.name}'s Turn`;
+            
+            // Update game status
+            updateGameStatus(`${currentPlayerInfo.name}'s Turn - ${currentPlayerInfo.isBot ? 'AI is thinking...' : 'Roll the dice!'}`);
+        }
+        
+        // Update game status
+        function updateGameStatus(message) {
+            document.getElementById('game-status').textContent = message;
+        }
+        
+        // Update game stats
+        function updateGameStats() {
+            document.getElementById('total-moves').textContent = gameState.moveCount;
+            document.getElementById('captures').textContent = CONFIG.captures;
+        }
+        
+        // Update game log
+        function updateGameLog(message, type = 'system') {
+            const timestamp = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+            const logEntry = {
+                message,
+                type,
+                timestamp
+            };
+            
+            gameState.gameLog.unshift(logEntry);
+            
+            // Keep only last 10 entries
+            if (gameState.gameLog.length > 10) {
+                gameState.gameLog.pop();
+            }
+            
+            // Update log display
+            const logContainer = document.getElementById('game-log');
+            logContainer.innerHTML = '';
+            
+            gameState.gameLog.forEach(entry => {
+                const logElement = document.createElement('div');
+                logElement.className = `log-entry ${entry.type}`;
+                logElement.innerHTML = `
+                    <div>${entry.message}</div>
+                    <div class="log-time">${entry.timestamp}</div>
+                `;
+                logContainer.appendChild(logElement);
+            });
+        }
+        
+        // Start game timer
+        function startGameTimer() {
+            setInterval(() => {
+                CONFIG.gameTime++;
+                const minutes = Math.floor(CONFIG.gameTime / 60);
+                const seconds = CONFIG.gameTime % 60;
+                document.getElementById('game-time').textContent = 
+                    `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            }, 1000);
+        }
+        
+        // Show winner
+        function showWinner(playerInfo) {
+            updateGameLog(`${playerInfo.name} wins the game!`, 'system');
+            updateGameStatus(`${playerInfo.name} wins! All pawns reached the center.`);
+            
+            // Show victory message
+            setTimeout(() => {
+                alert(`🏆 ${playerInfo.name} wins the game! 🏆\n\nGame Stats:\nTime: ${document.getElementById('game-time').textContent}\nTotal Moves: ${gameState.moveCount}\nCaptures: ${CONFIG.captures}`);
+            }, 500);
+        }
+        
+        // Toggle chat (placeholder)
+        function toggleChat() {
+            updateGameLog("Chat feature coming soon!", "system");
+        }
+        
+        // Show settings (placeholder)
+        function showSettings() {
+            updateGameLog("Game settings opened", "system");
+        }
+        
+        // Show help (placeholder)
+        function showHelp() {
+            updateGameLog("Help & rules opened", "system");
+        }
+        
+        // Start new game
+        function newGame() {
+            // Reset game state
+            gameState = {
+                currentPlayer: 'red',
+                diceValue: 6,
+                diceRolled: false,
+                gameActive: true,
+                pawns: {},
+                selectedPawn: null,
+                animationInProgress: false,
+                gameLog: [],
+                moveCount: 0
+            };
+            
+            // Reset stats
+            CONFIG.gameTime = 0;
+            CONFIG.captures = 0;
+            
+            // Reset UI
+            document.getElementById('dice-value').textContent = '6';
+            document.getElementById('dice-result').textContent = 'Ready to Roll';
+            document.getElementById('roll-btn').disabled = false;
+            document.getElementById('total-moves').textContent = '0';
+            document.getElementById('captures').textContent = '0';
+            document.getElementById('game-time').textContent = '00:00';
+            
+            // Clear board and reinitialize
+            document.querySelectorAll('.path-cell, .start-cell, .pawn:not(.player-avatar)').forEach(el => el.remove());
+            
+            // Reinitialize game
+            createBoard();
+            initPawns();
+            renderPawns();
+            updatePlayerTurn();
+            updateGameStatus("New game started! Red Warrior's turn.");
+            updateGameLog("New game started!", "system");
+        }
+        
+        // Initialize game when page loads
+        window.addEventListener('DOMContentLoaded', initGame);
+    </script>
 </body>
 </html>
